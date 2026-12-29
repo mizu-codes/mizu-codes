@@ -17,7 +17,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="./after-hours/media/selected-small.svg" />
-  <img src="./after-hours/media/selected.svg" width="100%" alt="Selected projects" />
+  <img src="./after-hours/media/selected.svg" width="100%" alt="Projects" />
 </picture>
 
 <p align="center">
