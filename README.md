@@ -4,9 +4,13 @@
   <img src="./after-hours/media/room.svg" width="100%" alt="Hi, I’m Muhammed Mizhan, a MERN stack developer from Kerala, India. A rainy night, a sleeping developer and a black cat." />
 </p>
 
-<p align="center">I’m designing <a href="https://github.com/mizu-codes/freelancer-client-portal"><strong>Clievio</strong></a>, a portal where freelancers share work, collect feedback and track approvals.</p>
+<p align="center">
+  I’m building <a href="https://github.com/mizu-codes/freelancer-client-portal"><strong>Clievio</strong></a>, a multi-tenant SaaS platform for freelancers.
+  <br>
+  It helps independent web developers and UI/UX designers manage clients, projects, feedback, and approvals in one place.
+</p>
 
-<picture>
+<br><picture>
   <source media="(max-width: 600px)" srcset="./after-hours/media/stack-small.svg" />
   <img src="./after-hours/media/stack.svg" width="100%" alt="Tech stack — HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS, Redux, Node.js, Express, MongoDB, PostgreSQL and Git" />
 </picture>
