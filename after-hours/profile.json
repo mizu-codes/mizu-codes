@@ -11,18 +11,40 @@
       "name": "Kaizen Street",
       "repo": "Kaizen-Street",
       "short": "E-commerce",
+      "accent": "#FFB26C",
       "screens": ["store.jpg", "shop.jpg"],
       "description": "Streetwear store with a wallet and sales reports.",
-      "stack": "Node.js · Express · MongoDB · EJS"
+      "stack": ["Node.js", "Express", "MongoDB", "EJS"]
     },
     {
       "id": "olyvex",
       "name": "Olyvex",
       "repo": "Olyvex",
       "short": "User management",
+      "accent": "#B8A2FF",
       "screens": ["olyvex.jpg", "signup.jpg"],
-      "description": "Account management with separate admin tools.",
-      "stack": "React · TypeScript · Redux Toolkit"
+      "description": "User profiles and a searchable admin dashboard.",
+      "stack": ["React", "TypeScript", "Redux", "MongoDB"]
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix Clone",
+      "repo": "netflix-clone",
+      "short": "Movies & TV",
+      "accent": "#FF717B",
+      "screens": ["netflix-catalog.jpg", "netflix-signin.jpg"],
+      "description": "Movie and TV catalog with trailer previews.",
+      "stack": ["React", "TypeScript", "Firebase", "TMDB"]
+    },
+    {
+      "id": "olx",
+      "name": "OLX Clone",
+      "repo": "olx-clone",
+      "short": "Marketplace",
+      "accent": "#68CDFF",
+      "screens": ["olx-listings.jpg", "olx-item.jpg"],
+      "description": "Local marketplace with listings and a wishlist.",
+      "stack": ["React", "TypeScript", "Firebase", "Tailwind"]
     }
   ]
 }

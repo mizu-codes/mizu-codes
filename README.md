@@ -21,6 +21,11 @@
   <a href="https://github.com/mizu-codes/Olyvex"><picture><source media="(max-width: 600px)" srcset="./after-hours/media/olyvex-small.svg" /><img src="./after-hours/media/olyvex.svg" width="48%" alt="Olyvex — Account management and admin tools built with React, TypeScript and Redux Toolkit. Open repository." /></picture></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/mizu-codes/netflix-clone"><picture><source media="(max-width: 600px)" srcset="./after-hours/media/netflix-small.svg" /><img src="./after-hours/media/netflix.svg" width="48%" alt="Netflix Clone — Browse movies and TV shows and watch trailers. Built with React, TypeScript, Firebase and TMDB. Open repository." /></picture></a>&nbsp;
+  <a href="https://github.com/mizu-codes/olx-clone"><picture><source media="(max-width: 600px)" srcset="./after-hours/media/olx-small.svg" /><img src="./after-hours/media/olx.svg" width="48%" alt="OLX Clone — A marketplace for listing items and saving favorites. Built with React, TypeScript, Firebase and Tailwind CSS. Open repository." /></picture></a>
+</p>
+
 <picture>
   <source media="(max-width: 600px)" srcset="./after-hours/media/activity-small.svg" />
   <img src="./after-hours/media/activity.svg" width="100%" alt="Languages, public contributions, current streak and longest streak" />

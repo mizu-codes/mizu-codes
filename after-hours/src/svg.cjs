@@ -17,14 +17,14 @@ function icon(id,x,y,w,h=w){
   if(!src) throw new Error('Unknown icon '+id);
   return `<image x="${x}" y="${y}" width="${w}" height="${h}" href="data:image/svg+xml;base64,${Buffer.from(src).toString('base64')}"/>`;
 }
-function svg(w,h,title,body,css='',fonts=['title'],defs=''){
+function svg(w,h,title,body,css='',fonts=['title'],defs='',adaptiveColors=true){
   const ff=fonts.map(f=>`@font-face{font-family:${f};src:url(data:font/woff2;base64,${art(f+'.woff2')}) format("woff2")}`).join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title><defs>${defs}</defs>
 <style>
 ${ff}
 ${css}
-${!(/^(Kaizen Street|Olyvex|Muhammed Mizhan|Night over|A black cat)/.test(title))?
+${adaptiveColors && !(/^(Muhammed Mizhan|Night over|A black cat)/.test(title))?
   '@media(prefers-color-scheme:light){text[fill="#f2f7fa"],text[fill="#fff7e4"]{fill:#17202d}text[fill="#cbd8df"],text[fill="#a7b8c9"]{fill:#445666}path[stroke="#63f6b2"]{stroke:#00845d}path[stroke="#dcebe8"]{stroke:#334558}rect[fill="#293541"]{fill:#dce3e8}}':''}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>

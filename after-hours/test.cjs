@@ -33,6 +33,29 @@ test('Every linked local preview exists and has a reduced-motion fallback',()=>{
     assert(s.includes('prefers-reduced-motion'),name);
   }
 });
+test('Project links, desktop cards and phone cards match the project list',()=>{
+  const {login,projects}=require('./profile.json');
+  const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+  const cards=[...readme.matchAll(/<a href="([^"]+)"><picture>(.*?)<\/picture><\/a>/gs)];
+  assert.equal(cards.length,projects.length);
+  assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
+  projects.forEach((p,i)=>{
+    const [,url,picture]=cards[i];
+    assert.equal(url,'https://github.com/'+login+'/'+p.repo);
+    for(const suffix of ['', '-small']){
+      const name=p.id+suffix+'.svg';
+      assert(picture.includes('./after-hours/media/'+name),name);
+      const card=fs.readFileSync(path.join(__dirname,'media',name),'utf8');
+      for(const color of ['#FF5F57','#FEBC2E','#28C840',p.accent])assert(card.includes(color),name);
+      const screens=[...card.matchAll(/href="data:image\/(?:jpeg|png);base64,([^"]+)"/g)];
+      assert.equal(screens.length,2);
+      p.screens.forEach((filename,index)=>{
+        const expected=fs.readFileSync(path.join(__dirname,'art',filename));
+        assert(expected.equals(Buffer.from(screens[index][1],'base64')),name+' uses '+filename);
+      });
+    }
+  });
+});
 test('The chase matches this snapshot, loops, and stays inside its viewport',()=>{
   const s=fs.readFileSync(path.join(__dirname,'media','chase.svg'),'utf8');
   assert(s.includes(chase.grid(data.levels)));
