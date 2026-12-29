@@ -24,10 +24,20 @@ function work(){
   require('./projects.cjs')();
 }
 function contact(){
-  for(const [n,label] of [['gmail','Gmail'],['linkedin','LinkedIn'],['leetcode','LeetCode']]){
-    const width= n==='gmail'?155:n==='linkedin'?192:203;
-    const c=`@keyframes tick{0%,7%,100%{transform:translate(0px,0px)}4%{transform:translate(2px,-2px)}}.tip{animation:tick 7s -${n.length*1.23}s ease-out infinite}`;
-    save(n,svg(width,48,label,icon(n,5,10,28)+tx(46,32,23,label)+`<g class="tip">${arrow(width-25,16,.76,'#dcebe8')}</g>`,c));
+  // Scale the artwork towards the middle of the row without shrinking link hit areas.
+  // Use the README width percentages so all three switch at a 600px content width.
+  for(const [n,label,width,anchor,share] of [
+    ['gmail','Gmail',155,'100%',.20],
+    ['linkedin','LinkedIn',192,'50%',.25],
+    ['leetcode','LeetCode',203,'0%',.26]
+  ]){
+    const c=`@keyframes tick{0%,7%,100%{transform:translate(0px,0px)}4%{transform:translate(2px,-2px)}}
+    .tip{animation:tick 7s -${n.length*1.23}s ease-out infinite}
+    @media (min-width:${600*share}px){
+      .contact{transform-origin:${anchor} 50%;transform:scale(.8)}
+    }`;
+    const link=icon(n,5,10,28)+tx(46,32,23,label)+`<g class="tip">${arrow(width-25,16,.76,'#dcebe8')}</g>`;
+    save(n,svg(width,48,label,`<g class="contact">${link}</g>`,c));
   }
 }
 module.exports=()=>{stack();work();contact()};

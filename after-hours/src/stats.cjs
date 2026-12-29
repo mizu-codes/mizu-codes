@@ -13,21 +13,24 @@ module.exports=function(data){
  const defs=`<filter id="blackKey" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1.5 2 1 0 -0.55"/></filter><clipPath id="bar"><rect x="4" y="64" width="449" height="15" rx="7.5"/></clipPath>
  <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".44"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
  const words=data.languages.map(a=>a.join(' ')+'%').join(', ');
+ // Use smaller headings only in this split panel. Keep the other sections unchanged.
+ const panelTitle=(symbol,label,x)=>`<g transform="translate(${x} 5) scale(.9)">${heading(symbol,label,0,0)}</g>`;
  let bars='',labels='',left=4;
  const col=i=>colors[data.languages[i][0]]||['#ffaf79','#4391ed','#c2a1ff','#fdd959','#dd4e74','#42cbb2'][i];
  data.languages.forEach(([lang,v],i)=>{
    let w=449*v/100;
    bars+=box(left,64,i===5?Math.max(1,454-left):w+.5,15,col(i));left+=w;
-   const x=i<3?5:235, y=117+i%3*36;
+   // Two 210-unit columns with a 29-unit gutter, aligned to the ends of the bar.
+   const x=i<3?4:243, y=117+i%3*36;
    const name=lang.length>12?lang.slice(0,11)+'…':lang;
-   labels+=`<circle cx="${x+8}" cy="${y-6}" r="7.8" fill="${col(i)}"/>`+tx(x+25,y,18.6,name,white)+tx(x+199,y,17.4,v.toFixed(2)+'%',dim,'mono','text-anchor="end"');
+   labels+=`<circle cx="${x+7}" cy="${y-6}" r="7" fill="${col(i)}"/>`+tx(x+23,y,18.6,name,white)+tx(x+210,y,17.4,v.toFixed(2)+'%',dim,'mono','text-anchor="end"');
  });
- const first=heading('layers','Languages',4,3)+`<g clip-path="url(#bar)"><g style="animation:fill 1.25s ease-out">${bars}</g>${box(-95,64,90,15,'url(#shine)',0,'style="animation:shine 8.4s ease infinite"')}</g>`+labels;
- let second=heading('chart','GitHub stats',3,3);
+ const first=panelTitle('layers','Languages',4)+`<g clip-path="url(#bar)"><g style="animation:fill 1.25s ease-out">${bars}</g>${box(-95,64,90,15,'url(#shine)',0,'style="animation:shine 8.4s ease infinite"')}</g>`+labels;
+ let second=panelTitle('chart','GitHub stats',3);
  const info=[['commit',data.total,'Contributions'],['flame',data.current,'Current streak'],['cup',data.longest,'Longest streak']];
  info.forEach(([icon,n,title],i)=>{
    let x=67+i*162;
-   second+=`<g transform="translate(${x-29} 56)"><g class="${i===1?'fire':'drift'}" style="animation-delay:-${i*.8}s">${img(icon+'.png',0,0,58,58,'filter="url(#blackKey)"')}
+   second+=`<g transform="translate(${x} 87) scale(.85) translate(-29 -29)"><g class="${i===1?'fire':'drift'}" style="animation-delay:-${i*.8}s">${img(icon+'.png',0,0,58,58,'filter="url(#blackKey)"')}
      ${i===2?'<path class="star" d="M54 2v14M47 9h14M0 29h10M5 24v10" stroke="#fff4b9" stroke-width="3"/>':''}</g></g>`;
    second+=tx(x,156,39,Number(n).toLocaleString('en-US'),'#fff7e4','title','text-anchor="middle"')+tx(x,188,18.5,title,'#cbd8df','title','text-anchor="middle"');
  });
