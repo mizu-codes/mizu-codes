@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="808" height="295" viewBox="0 0 808 295" role="img" aria-label="Muhammed Mizhan • MERN Stack Developer">
-<title>Muhammed Mizhan • MERN Stack Developer</title><defs><radialGradient id="light"><stop stop-color="#ffcf63" stop-opacity=".75"/><stop offset="1" stop-color="#ffab29" stop-opacity="0"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="808" height="295" viewBox="0 0 808 295" role="img" aria-label="Muhammed Mizhan • Full Stack Developer">
+<title>Muhammed Mizhan • Full Stack Developer</title><defs><radialGradient id="light"><stop stop-color="#ffcf63" stop-opacity=".75"/><stop offset="1" stop-color="#ffab29" stop-opacity="0"/></radialGradient>
 <radialGradient id="teal"><stop stop-color="#4affae" stop-opacity=".5"/><stop offset="1" stop-color="#26e3bc" stop-opacity="0"/></radialGradient><radialGradient id="catNap"><stop offset=".65" stop-color="#071815"/><stop offset="1" stop-color="#071815" stop-opacity="0"/></radialGradient><clipPath id="edge"><rect width="808" height="295" rx="10"/></clipPath>
 <clipPath id="glass"><path d="M442 0H566V120L537 143H468V101H442ZM589 0H760V159H691L673 123 641 110 598 121H589ZM775 0H808V158H775Z"/></clipPath>
 <clipPath id="screen"><path d="M383 113L451 121 456 195 390 202Z"/></clipPath>
@@ -79,7 +79,7 @@
 </g>
 <text x="25" y="167" font-size="74" fill="#fff7df" font-family="pixel,Arial,sans-serif" textLength="198" lengthAdjust="spacingAndGlyphs">Mizhan</text>
 <rect x="228" y="156" width="11" height="11" fill="#63f6b2" rx="0" />
-<text x="27" y="203" font-size="16.4" fill="#63f6b2" font-family="mono,Arial,sans-serif" >MERN Stack Developer</text>
+<text x="27" y="203" font-size="16.4" fill="#63f6b2" font-family="mono,Arial,sans-serif" >Full Stack Developer</text>
 <g aria-hidden="true">
 <g transform="translate(460.4 252.9) rotate(-23)"><g class="peek">
 <path d="M-6 -1v-3h2v-2h7v1h2v2h1v4H4v2h-8V2h-2Z" fill="#0b0e13"/>
