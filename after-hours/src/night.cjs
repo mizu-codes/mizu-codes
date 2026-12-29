@@ -14,18 +14,36 @@ function room(){
 <clipPath id="screen"><path d="M383 113L451 121 456 195 390 202Z"/></clipPath>
 <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#071219" stop-opacity="0"/><stop offset=".2" stop-color="#071219"/><stop offset=".84" stop-color="#071219"/><stop offset="1" stop-color="#071219" stop-opacity="0"/></linearGradient>
 <linearGradient id="plane"><stop offset=".78" stop-color="#071219"/><stop offset="1" stop-color="#071219" stop-opacity="0"/></linearGradient>
-<clipPath id="type"><rect class="type" width="222" height="29" x="28" y="200"/></clipPath>`;
+<clipPath id="prompt"><rect class="reveal" width="156" height="32" x="50" y="82"/></clipPath>`;
   let anim=css+`
 @keyframes fall{to{transform:translate(-35px,207px)}}
 .drop{animation:fall .8s linear infinite}
 @keyframes code{to{transform:translateY(-72px)}}
 @keyframes steam{0%{transform:translateY(3px);opacity:0}22%{opacity:.65}75%{opacity:.2}100%{transform:translate(-6px,-19px);opacity:0}}
-@keyframes type{0%,25%,100%{width:222px}30%,33.333%{width:0}42%,57%{width:222px}63%,66.666%{width:0}75%,90%{width:222px}96%,97%{width:0}}
-.type{animation:type 14.4s steps(22,end) infinite}
-@keyframes role{0%,32.99%{opacity:1}33%,100%{opacity:0}}
-.role{opacity:0;animation:role 14.4s steps(1,end) infinite}
-.role.first{opacity:1}
-@media(prefers-reduced-motion:reduce){.role:not(.first){opacity:0}.first{opacity:1}}
+/* The command and the cat share one 12-second clock. The original
+   greeting is the fallback when animations are unavailable or disabled. */
+@keyframes hello{0%,27%,85%,100%{opacity:1}30%,82%{opacity:0}}
+@keyframes shell{0%,30%,82%,100%{opacity:0}33%,79%{opacity:1}}
+.hello{animation:hello 12s ease-in-out infinite}
+.shell{opacity:0;animation:shell 12s ease-in-out infinite}
+@keyframes input{0%,34%{width:0}47%,100%{width:156px}}
+@keyframes follow{0%,34%{transform:translateX(-156px)}47%,100%{transform:translateX(0)}}
+.reveal{animation:input 12s steps(13,end) infinite}
+.follow{animation:follow 12s steps(13,end) infinite}
+.cursor{animation:blink 1s steps(1,end) infinite}
+@keyframes peek{
+  0%,48%,61%,63%,76%,100%{transform:scaleY(0)}
+  51%,60%,64%,73%{transform:scaleY(1)}
+}
+.peek{transform:scaleY(0);animation:peek 12s steps(4,end) infinite}
+@keyframes love{
+  0%,52%{opacity:0;transform:translateY(5px) scale(.35)}
+  56%{opacity:1;transform:translateY(0) scale(1.12)}
+  60%{opacity:1;transform:translateY(-2px) scale(1)}
+  69%{opacity:1;transform:translateY(-10px) scale(1)}
+  75%,100%{opacity:0;transform:translateY(-17px) scale(.8)}
+}
+.love{opacity:0;animation:love 12s steps(16,end) infinite}
 @keyframes breath{0%,100%{opacity:.18}50%{opacity:.44}}
 @keyframes ember{0%{opacity:0;transform:translate(0,6px)}50%{opacity:.7}100%{opacity:0;transform:translate(4px,-10px)}}`;
   let b=`<g clip-path="url(#edge)">
@@ -52,11 +70,26 @@ ${box(0,41,220,204,'url(#shade)')}
 ${box(203,109,52,41,'#071219')}
 ${box(0,190,224,40,'#071219')}
 ${box(0,70,226,122,'url(#plane)')}
-${tx(26,96,21,'Hi, I’m',accent,'mono')}
-${tx(24,147,56,config.name[0],'#fff7df','pixel','textLength="228" lengthAdjust="spacingAndGlyphs"')}
-${tx(24,190,56,config.name[1],'#fff7df','pixel','textLength="162" lengthAdjust="spacingAndGlyphs"')}
-${box(194,159,14,31,accent,1,'style="animation:blink 1.12s steps(1,end) infinite"')}
-<g clip-path="url(#type)">${config.roles.map((s,i)=>tx(28,222,16.2,s,accent,'mono',`class="role ${i===0?'first':''}" style="animation-delay:-${[0,9.6,4.8][i]}s"`)).join('')}</g>
+${tx(26,107,23,"Hey, I\u2019m",accent,"mono",'class="hello"')}
+<g class="shell">
+${tx(26,107,20,"$",accent,"mono")}
+<g clip-path="url(#prompt)">${tx(50,107,20,"cat about.txt",accent,"mono",'textLength="156" lengthAdjust="spacingAndGlyphs"')}</g>
+<g class="follow">${box(208,91,9,18,accent,0,'class="cursor"')}</g>
+</g>
+${tx(25,167,74,config.name[1],"#fff7df","pixel",'textLength="198" lengthAdjust="spacingAndGlyphs"')}
+${box(228,156,11,11,accent)}
+${tx(27,203,16.4,config.roles[0],accent,"mono")}
+<g aria-hidden="true">
+${[[460.4,252.9],[478.5,244.9]].map(([x,y])=>`<g transform="translate(${x} ${y}) rotate(-23)"><g class="peek">
+<path d="M-6 -1v-3h2v-2h7v1h2v2h1v4H4v2h-8V2h-2Z" fill="#0b0e13"/>
+<path d="M-4.6 -1v-2h1v-1.4h6V-3h1.5V1H2v1.2h-5V1H-4.6Z" fill="#ffe58a"/>
+<path d="M-2 -4.5H1V1H-2Z" fill="#11141d"/><path d="M-2.5 -3.7H-1V-2h-1.5Z" fill="#fffde9"/>
+</g></g>`).join('')}
+</g>
+<g transform="translate(480 193)"><g class="love"><g transform="scale(1.7) translate(-5 -4.5)">
+<path fill="#4d1827" stroke="#351828" stroke-width="1.35" d="M0 1H1V0H4V1H6V0H9V1H10V4H9V5H8V6H7V7H6V8H4V7H3V6H2V5H1V4H0Z"/>
+<path fill="#ff787b" d="M0 1H1V0H4V1H6V0H9V1H10V4H9V5H8V6H7V7H6V8H4V7H3V6H2V5H1V4H0Z"/><path fill="#ffccd0" d="M1 1H3V2H2V3H1Z"/>
+</g></g></g>
 </g>`;
   save('room',svg(808,295,config.name.join(' ')+' • '+config.roles[0],b,anim,['pixel','mono'],clips));
 }
