@@ -32,7 +32,7 @@
       "repo": "netflix-clone",
       "short": "Movies & TV",
       "accent": "#FF717B",
-      "screens": ["netflix-catalog.jpg", "netflix-signin.jpg"],
+      "screens": ["netflix-hero.jpg", "netflix-catalog.jpg"],
       "description": "Movie and TV catalog with trailer previews.",
       "stack": ["React", "TypeScript", "Firebase", "TMDB"]
     },

@@ -8,7 +8,7 @@ The project previews display local copies of screenshots from the following repo
 
 - [Kaizen Street storefront and shop](https://github.com/mizu-codes/Kaizen-Street/tree/main/screenshots)
 - [Olyvex home and registration](https://github.com/mizu-codes/Olyvex/tree/main/screenshots)
-- [Netflix Clone catalog and sign-in](https://github.com/mizu-codes/netflix-clone/tree/main/src/screenshots)
+- [Netflix Clone homepage and movie rows](https://github.com/mizu-codes/netflix-clone/tree/main/src/screenshots)
 - [OLX Clone listings and product details](https://github.com/mizu-codes/olx-clone/tree/main/src/screenshots)
 - [Freelancer Client Portal design](https://github.com/mizu-codes/freelancer-client-portal)
 
