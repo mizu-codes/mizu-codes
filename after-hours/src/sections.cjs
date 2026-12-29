@@ -19,8 +19,8 @@ ${icon(id,(68-s)/2,(68-s)/2,s)}
   save('stack-small',svg(500,230,'Tech stack · '+config.stack.join(', '),phone,css));
 }
 function work(){
-  save('selected',svg(1000,87,'Selected projects',box(4,10,992,1.3,line)+heading('projects','Selected projects',4,37)));
-  save('selected-small',svg(500,83,'Selected projects',box(4,8,492,1.3,line)+heading('projects','Selected projects',4,34)));
+  save('selected',svg(1000,87,'Projects',box(4,10,992,1.3,line)+heading('projects','Projects',4,37)));
+  save('selected-small',svg(500,83,'Projects',box(4,8,492,1.3,line)+heading('projects','Projects',4,34)));
   require('./projects.cjs')();
 }
 function contact(){
