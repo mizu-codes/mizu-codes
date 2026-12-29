@@ -1,60 +1,43 @@
-<div align="center">
+<!-- After Hours · Muhammed Mizhan · artwork and refresh code in after-hours/ -->
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:00ff9c&height=160&section=header&text=Hi,%20I'm%20Mizhan&fontSize=35&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Crafting%20the%20MERN%20Stack&descAlignY=60&descSize=15" width="100%"/>
+<p align="center">
+  <img src="./after-hours/media/room.svg" width="100%" alt="Hi, I’m Muhammed Mizhan, a MERN stack developer from Kerala, India. A rainy night, a sleeping developer and a black cat." />
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=00FF9C&background=0D111700&center=true&vCenter=true&width=650&lines=MERN+STACK+DEVELOPER+%C2%B7+PROBLEM+SOLVER+%C2%B7+BUILDER;MongoDB+%2B+Express+%2B+React+%2B+Node.js;Currently+leveling+up%3A+React+%2B+TypeScript" alt="Typing SVG" />
+<p align="center">I’m designing <a href="https://github.com/mizu-codes/freelancer-client-portal"><strong>Clievio</strong></a>, a portal where freelancers share work, collect feedback and track approvals.</p>
 
-</div>
+<picture>
+  <source media="(max-width: 600px)" srcset="./after-hours/media/stack-small.svg" />
+  <img src="./after-hours/media/stack.svg" width="100%" alt="Tech stack — HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS, Redux, Node.js, Express, MongoDB, PostgreSQL and Git" />
+</picture>
 
-<br>
+<picture>
+  <source media="(max-width: 600px)" srcset="./after-hours/media/selected-small.svg" />
+  <img src="./after-hours/media/selected.svg" width="100%" alt="Selected projects" />
+</picture>
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/mizu-codes/Kaizen-Street"><picture><source media="(max-width: 600px)" srcset="./after-hours/media/kaizen-small.svg" /><img src="./after-hours/media/kaizen.svg" width="48%" alt="Kaizen Street — Streetwear store, wallet and sales reports built with Node.js, Express, MongoDB and EJS. Open repository." /></picture></a>&nbsp;
+  <a href="https://github.com/mizu-codes/Olyvex"><picture><source media="(max-width: 600px)" srcset="./after-hours/media/olyvex-small.svg" /><img src="./after-hours/media/olyvex.svg" width="48%" alt="Olyvex — Account management and admin tools built with React, TypeScript and Redux Toolkit. Open repository." /></picture></a>
+</p>
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,tailwind,redux,nodejs,express,mongodb,postgres,git&theme=dark" width="520"/>
+<picture>
+  <source media="(max-width: 600px)" srcset="./after-hours/media/activity-small.svg" />
+  <img src="./after-hours/media/activity.svg" width="100%" alt="Languages, public contributions, current streak and longest streak" />
+</picture>
 
-</div>
-<br>
+<a href="https://github.com/mizu-codes?tab=overview#js-contribution-activity"><img src="./after-hours/media/chase.svg" width="100%" alt="A black cat chases a golden butterfly across my last 53 weeks of GitHub contributions. Open activity." /></a>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D0D0F,50:4B4E57,100:0D0D0F&height=1&section=header&animation=fadeIn" width="100%"/>
+---
 
-<br>
-<div align="center">
+<p align="center">
+  <a href="mailto:mizhanmichu9966@gmail.com"><img src="./after-hours/media/gmail.svg" width="20%" alt="Email Muhammed Mizhan" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/muhammed-mizhan-5149ba33a"><img src="./after-hours/media/linkedin.svg" width="25%" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://leetcode.com/u/mizuyy/"><img src="./after-hours/media/leetcode.svg" width="26%" alt="LeetCode" /></a>
+</p>
 
-<img src="https://github-readme-stats-mizu-codes1.vercel.app/api/top-langs/?username=mizu-codes&layout=compact&size_weight=0.5&count_weight=0.5&theme=chartreuse-dark&hide_border=true&bg_color=161B22&title_color=ffffff&text_color=c9d1d9&border_radius=10&v=2" width="38%" />
+<img src="./after-hours/media/skyline.svg" width="100%" alt="Pixel-art rooftops under a starry sky" />
 
-<br>
-&nbsp;
-<br>
-
-<img src="./profile/streak.svg" width="48%" alt="Mizhan's GitHub streak"/>
-
-<br><br>
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D0D0F,50:4B4E57,100:0D0D0F&height=1&section=header&animation=fadeIn" width="100%"/>
-<br>
-<br>
-
-<a href="mailto:mizhanmichu9966@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
-<a href="https://linkedin.com/in/muhammed-mizhan-5149ba33a">
-  <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
-<a href="https://leetcode.com/u/mizuyy">
-  <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black"/>
-</a>
-<a href="https://twitter.com/YOUR_TWITTER_USERNAME">
-  <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white"/>
-</a>
-
-<br>
-
-<img src="https://raw.githubusercontent.com/mizu-codes/mizu-codes/output/github-contribution-grid-snake-dark.svg" width="100%" />
-<br>
-
-<br><img src="https://komarev.com/ghpvc/?username=mizu-codes&label=PROFILE+VIEWS&color=00ff9c&style=flat-square" />
-
-<br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ff9c,100:0d1117&height=100&section=footer" width="100%"/>
-
-</div>
+<!-- Optional view counter, saved from the previous design. Remove the comment markers around this paragraph to enable it.
+<p align="center"><img src="https://komarev.com/ghpvc/?username=mizu-codes&amp;label=PROFILE+VIEWS&amp;color=00b980&amp;style=flat-square" alt="Profile views" /></p>
+-->
