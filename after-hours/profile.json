@@ -2,7 +2,7 @@
   "login": "mizu-codes",
   "firstYear": 2024,
   "name": ["Muhammed", "Mizhan"],
-  "roles": ["MERN Stack Developer", "React + TypeScript", "Node.js + MongoDB"],
+  "roles": ["Full Stack Developer", "React + TypeScript", "Node.js + MongoDB"],
   "accent": "#63f6b2",
   "stack": ["html5", "css3", "javascript", "typescript", "react", "tailwindcss", "redux", "nodejs", "express", "mongodb", "postgresql", "git"],
   "projects": [
