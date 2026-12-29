@@ -1,0 +1,53 @@
+name: Refresh After Hours
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'after-hours/profile.json'
+      - 'after-hours/art/**'
+      - 'after-hours/src/**'
+      - 'after-hours/build.cjs'
+      - '.github/workflows/after-hours.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: after-hours-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'mizu-codes/mizu-codes' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Render from public activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            node after-hours/build.cjs --refresh --stats-only
+          else
+            node after-hours/build.cjs --refresh
+          fi
+          node --test after-hours/test.cjs
+      - name: Commit generated artwork only when changed
+        run: |
+          git add -- after-hours/media after-hours/snapshot.json
+          if git diff --cached --quiet; then
+            echo 'Nothing changed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile artwork and public activity'
+          git push
