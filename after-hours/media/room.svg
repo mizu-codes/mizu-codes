@@ -29,6 +29,13 @@
 .reveal{animation:input 12s steps(13,end) infinite}
 .follow{animation:follow 12s steps(13,end) infinite}
 .cursor{animation:blink 1s steps(1,end) infinite}
+/* Pulse the gold light and extend the tips on the pixel grid. */
+@keyframes starGlow{0%,100%{opacity:.58}28%,70%{opacity:.11}87%{opacity:.32}}
+@keyframes starCore{0%,100%{opacity:1}24%,70%{opacity:.28}}
+@keyframes starTips{0%,100%{opacity:1}18%,78%{opacity:0}}
+.star-halo{animation:starGlow 3s ease-in-out infinite}
+.star-core{animation:starCore 3s ease-in-out infinite}
+.star-tips{animation:starTips 3s ease-in-out infinite}
 @keyframes peek{
   0%,48%,61%,63%,76%,100%{transform:scaleY(0)}
   51%,60%,64%,73%{transform:scaleY(1)}
@@ -78,7 +85,15 @@
 <g class="follow"><rect x="208" y="91" width="9" height="18" fill="#63f6b2" rx="0" class="cursor"/></g>
 </g>
 <text x="25" y="167" font-size="74" fill="#fff7df" font-family="pixel,Arial,sans-serif" textLength="198" lengthAdjust="spacingAndGlyphs">Mizhan</text>
-<rect x="228" y="156" width="11" height="11" fill="#63f6b2" rx="0" />
+<g id="name-star" transform="translate(238 147)" aria-hidden="true">
+  <circle class="star-halo" r="21" fill="url(#light)" opacity=".4"/>
+  <g shape-rendering="crispEdges">
+    <path class="star-tips" fill="#ffdc70" d="M-1 -14h2v3h-2zM-1 11h2v3h-2zM-13 -1h3v2h-3zM10 -1h3v2h-3z"/>
+    <path fill="#ffbe49" d="M-1 -11H1V-7H2V-5H4V-3H6V-1H10V1H6V3H4V5H2V7H1V11H-1V7H-2V5H-4V3H-6V1H-10V-1H-6V-3H-4V-5H-2V-7H-1Z"/>
+    <path fill="#ffe177" d="M-1 -7H1V-5H2V-3H3V-2H5V-1H7V1H5V2H3V3H2V5H1V7H-1V5H-2V3H-3V2H-5V1H-7V-1H-5V-2H-3V-3H-2V-5H-1Z"/>
+    <path class="star-core" fill="#fffbe0" d="M-1 -5H1V-2H2V-1H5V1H2V2H1V5H-1V2H-2V1H-5V-1H-2V-2H-1Z"/>
+  </g>
+</g>
 <text x="27" y="203" font-size="16.4" fill="#63f6b2" font-family="mono,Arial,sans-serif" >Full Stack Developer</text>
 <g aria-hidden="true">
 <g transform="translate(460.4 252.9) rotate(-23)"><g class="peek">

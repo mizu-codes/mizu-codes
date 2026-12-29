@@ -31,6 +31,13 @@ function room(){
 .reveal{animation:input 12s steps(13,end) infinite}
 .follow{animation:follow 12s steps(13,end) infinite}
 .cursor{animation:blink 1s steps(1,end) infinite}
+/* Pulse the gold light and extend the tips on the pixel grid. */
+@keyframes starGlow{0%,100%{opacity:.58}28%,70%{opacity:.11}87%{opacity:.32}}
+@keyframes starCore{0%,100%{opacity:1}24%,70%{opacity:.28}}
+@keyframes starTips{0%,100%{opacity:1}18%,78%{opacity:0}}
+.star-halo{animation:starGlow 3s ease-in-out infinite}
+.star-core{animation:starCore 3s ease-in-out infinite}
+.star-tips{animation:starTips 3s ease-in-out infinite}
 @keyframes peek{
   0%,48%,61%,63%,76%,100%{transform:scaleY(0)}
   51%,60%,64%,73%{transform:scaleY(1)}
@@ -77,7 +84,15 @@ ${tx(26,107,20,"$",accent,"mono")}
 <g class="follow">${box(208,91,9,18,accent,0,'class="cursor"')}</g>
 </g>
 ${tx(25,167,74,config.name[1],"#fff7df","pixel",'textLength="198" lengthAdjust="spacingAndGlyphs"')}
-${box(228,156,11,11,accent)}
+<g id="name-star" transform="translate(238 147)" aria-hidden="true">
+  <circle class="star-halo" r="21" fill="url(#light)" opacity=".4"/>
+  <g shape-rendering="crispEdges">
+    <path class="star-tips" fill="#ffdc70" d="M-1 -14h2v3h-2zM-1 11h2v3h-2zM-13 -1h3v2h-3zM10 -1h3v2h-3z"/>
+    <path fill="#ffbe49" d="M-1 -11H1V-7H2V-5H4V-3H6V-1H10V1H6V3H4V5H2V7H1V11H-1V7H-2V5H-4V3H-6V1H-10V-1H-6V-3H-4V-5H-2V-7H-1Z"/>
+    <path fill="#ffe177" d="M-1 -7H1V-5H2V-3H3V-2H5V-1H7V1H5V2H3V3H2V5H1V7H-1V5H-2V3H-3V2H-5V1H-7V-1H-5V-2H-3V-3H-2V-5H-1Z"/>
+    <path class="star-core" fill="#fffbe0" d="M-1 -5H1V-2H2V-1H5V1H2V2H1V5H-1V2H-2V1H-5V-1H-2V-2H-1Z"/>
+  </g>
+</g>
 ${tx(27,203,16.4,config.roles[0],accent,"mono")}
 <g aria-hidden="true">
 ${[[460.4,252.9],[478.5,244.9]].map(([x,y])=>`<g transform="translate(${x} ${y}) rotate(-23)"><g class="peek">
