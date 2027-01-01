@@ -7,7 +7,7 @@
 <p align="center">
   I’m building <a href="https://github.com/mizu-codes/freelancer-client-portal"><strong>Clievio</strong></a>, a multi-tenant SaaS platform for freelancers.
   <br>
-  It helps independent web developers and UI/UX designers manage clients, projects, feedback, and approvals in one place.
+  It help independent web developers and UI/UX designers manage clients, projects, feedback, and approvals in one place.
 </p>
 
 <br><picture>
